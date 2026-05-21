@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="monokai">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailBlast</title>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="brand-icon">✉</span>
+    <span class="brand-name">Mail<strong>Blast</strong></span>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-item active" data-tab="compose" onclick="switchTab('compose')">
+      <span class="nav-icon">✏</span> Compose
+    </button>
+    <button class="nav-item" data-tab="recipients" onclick="switchTab('recipients')">
+      <span class="nav-icon">👥</span> Recipients
+    </button>
+    <button class="nav-item" data-tab="smtp" onclick="switchTab('smtp')">
+      <span class="nav-icon">⚙</span> SMTP
+    </button>
+    <button class="nav-item" data-tab="logs" onclick="switchTab('logs')">
+      <span class="nav-icon">📋</span> Logs
+    </button>
+  </nav>
+
+  <div class="theme-picker">
+    <div class="theme-label">THEME</div>
+    <div class="theme-swatches">
+      <button class="swatch monokai" title="Monokai" onclick="setTheme('monokai')"></button>
+      <button class="swatch cyberpunk" title="Cyberpunk" onclick="setTheme('cyberpunk')"></button>
+      <button class="swatch black" title="Black" onclick="setTheme('black')"></button>
+      <button class="swatch white" title="White" onclick="setTheme('white')"></button>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    v1.0.0 · MailBlast
+  </div>
+</aside>
+
+<!-- ══ MAIN ═════════════════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- top bar -->
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="topbarTitle">Compose Letter</div>
+    <div class="topbar-actions">
+      <div class="status-pill" id="statusPill">Ready</div>
+    </div>
+  </header>
+
+  <!-- ── TAB: COMPOSE ─────────────────────────────────────────────────────── -->
+  <section class="tab-panel active" id="tab-compose">
+    <div class="panel-body two-col">
+
+      <!-- left: editor -->
+      <div class="col-editor">
+        <div class="field-group">
+          <label class="field-label">Subject <span class="merge-hint">(supports {MAIL})</span></label>
+          <input type="text" id="subject" class="field-input" placeholder="Hello {MAIL}, here's something for you…" />
+        </div>
+
+        <div class="field-group grow">
+          <div class="editor-toolbar">
+            <label class="field-label">HTML Letter <span class="merge-hint">(use {MAIL} for mail-merge)</span></label>
+            <div class="toolbar-btns">
+              <button class="tb-btn" onclick="togglePreview()" title="Toggle preview">👁 Preview</button>
+              <button class="tb-btn" onclick="loadTemplateDialog()" title="Load template">📂 Load</button>
+              <button class="tb-btn" onclick="saveTemplateDialog()" title="Save template">💾 Save</button>
+              <button class="tb-btn" onclick="insertMergeTag()" title="Insert {MAIL}">⊕ {MAIL}</button>
+            </div>
+          </div>
+          <div class="editor-wrap">
+            <textarea id="htmlEditor" class="html-editor" spellcheck="false" placeholder='<h1>Hello {MAIL}</h1>&#10;<p>Your message here…</p>'></textarea>
+            <iframe id="previewFrame" class="preview-frame hidden" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+
+        <div class="send-bar">
+          <div class="send-info" id="sendInfo">
+            <span id="recipientCount">0 recipients</span>
+          </div>
+          <button class="btn btn-secondary" onclick="testConnection()">Test SMTP</button>
+          <button class="btn btn-primary" id="btnSend" onclick="startSend()">🚀 Send</button>
+        </div>
+      </div>
+
+      <!-- right: progress -->
+      <div class="col-progress">
+        <div class="progress-card">
+          <div class="progress-header">Campaign Progress</div>
+          <div class="big-stat" id="statSent">0</div>
+          <div class="big-stat-label">Sent</div>
+
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num success" id="statSuccess">0</div>
+              <div class="stat-lbl">Success</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num danger" id="statFailed">0</div>
+              <div class="stat-lbl">Failed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num muted" id="statTotal">0</div>
+              <div class="stat-lbl">Total</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <div class="progress-pct" id="progressPct">0%</div>
+          </div>
+
+          <div class="log-feed" id="logFeed">
+            <div class="log-entry muted">Waiting for send…</div>
+          </div>
+
+          <button class="btn btn-danger w100 hidden" id="btnCancel" onclick="cancelSend()">✕ Cancel</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TAB: RECIPIENTS ──────────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-recipients">
+    <div class="panel-body">
+
+      <div class="recipients-top">
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Paste Emails <span class="merge-hint">(one per line, or comma / semicolon separated)</span></label>
+          <textarea id="rawEmails" class="html-editor short" placeholder="alice@example.com&#10;bob@example.com&#10;…"></textarea>
+        </div>
+        <div class="recipients-actions">
+          <button class="btn btn-primary" onclick="parseEmails()">Parse →</button>
+          <div class="divider-h">or import</div>
+          <button class="btn btn-secondary" onclick="importFile('csv')">📊 CSV</button>
+          <button class="btn btn-secondary" onclick="importFile('txt')">📄 TXT</button>
+          <button class="btn btn-danger" onclick="clearRecipients()">🗑 Clear</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="list-header">
+          <label class="field-label">Recipient List</label>
+          <span class="badge" id="rcptBadge">0</span>
+        </div>
+        <div class="recipient-list" id="recipientList">
+          <div class="empty-state">No recipients added yet.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TAB: SMTP ─────────────────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-smtp">
+    <div class="panel-body">
+      <div class="settings-card">
+        <div class="settings-title">SMTP Configuration</div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label">SMTP Host</label>
+            <input type="text" id="smtpHost" class="field-input" placeholder="smtp.gmail.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Port</label>
+            <input type="number" id="smtpPort" class="field-input" value="587" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Username / Email</label>
+            <input type="text" id="smtpUser" class="field-input" placeholder="you@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Password / App Password</label>
+            <input type="password" id="smtpPass" class="field-input" placeholder="••••••••" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">From Name</label>
+            <input type="text" id="fromName" class="field-input" placeholder="Your Name or Company" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Delay between emails (ms)</label>
+            <input type="number" id="delayMs" class="field-input" value="500" min="0" max="60000" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="useTls" class="toggle-input" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Use STARTTLS
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="useSsl" class="toggle-input" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Use SSL (port 465)
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn btn-secondary" onclick="testConnection()">🔌 Test Connection</button>
+          <button class="btn btn-primary" onclick="saveConfig()">💾 Save Config</button>
+        </div>
+
+        <div class="alert hidden" id="smtpAlert"></div>
+
+        <div class="settings-card" style="margin-top:1.5rem">
+          <div class="settings-title">Quick Presets</div>
+          <div class="preset-grid">
+            <button class="preset-btn" onclick="applyPreset('gmail')">Gmail</button>
+            <button class="preset-btn" onclick="applyPreset('outlook')">Outlook / Hotmail</button>
+            <button class="preset-btn" onclick="applyPreset('yahoo')">Yahoo</button>
+            <button class="preset-btn" onclick="applyPreset('sendgrid')">SendGrid</button>
+            <button class="preset-btn" onclick="applyPreset('mailgun')">Mailgun</button>
+            <button class="preset-btn" onclick="applyPreset('ses')">Amazon SES</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TAB: LOGS ─────────────────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-logs">
+    <div class="panel-body">
+      <div class="logs-header">
+        <div class="settings-title">Send History</div>
+        <button class="btn btn-secondary" onclick="refreshLogs()">↺ Refresh</button>
+      </div>
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Subject</th>
+              <th>Total</th>
+              <th>Success</th>
+              <th>Failed</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr><td colspan="5" class="empty-state">No logs yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ MODALS ════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle">Select File</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/eel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

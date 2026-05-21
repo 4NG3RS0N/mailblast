@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Newsletter</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      background: #f4f4f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .wrapper {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 40px 36px;
+      text-align: center;
+    }
+    .header h1 {
+      color: #00ffe5;
+      font-size: 2rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .header p { color: rgba(255,255,255,0.6); margin: 0; font-size: 0.9rem; }
+    .body { padding: 36px; }
+    .body h2 { color: #1a1a2e; font-size: 1.3rem; margin-bottom: 12px; }
+    .body p { color: #555; line-height: 1.7; margin-bottom: 16px; }
+    .highlight {
+      background: #f0fff9;
+      border-left: 3px solid #00ffe5;
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      color: #333;
+      margin: 20px 0;
+    }
+    .cta {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .cta a {
+      background: #1a1a2e;
+      color: #00ffe5;
+      padding: 14px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+    }
+    .footer {
+      background: #f9f9f9;
+      padding: 20px 36px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+      border-top: 1px solid #eee;
+    }
+    .email-tag {
+      display: inline-block;
+      background: #eef6ff;
+      color: #2563eb;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>Hello there! 👋</h1>
+      <p>A personal message for <span style="color:#ffe600">{MAIL}</span></p>
+    </div>
+    <div class="body">
+      <h2>Welcome to our newsletter</h2>
+      <p>
+        This email was sent specifically to
+        <span class="email-tag">{MAIL}</span>.
+        We're glad to have you with us!
+      </p>
+      <div class="highlight">
+        ✨ This template uses <strong>{MAIL}</strong> as a mail-merge tag.
+        MailBlast will replace it with each recipient's email address automatically.
+      </div>
+      <p>
+        Feel free to customize this HTML template to fit your needs.
+        Add images, buttons, or any HTML you like — MailBlast sends it as-is.
+      </p>
+      <div class="cta">
+        <a href="https://example.com">Visit Our Website →</a>
+      </div>
+    </div>
+    <div class="footer">
+      You received this because you're subscribed as {MAIL}.<br/>
+      © 2024 Your Company · All rights reserved.
+    </div>
+  </div>
+</body>
+</html>

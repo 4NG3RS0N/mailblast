@@ -1,0 +1,96 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   MailBlast – Theme Definitions
+   Four themes: monokai | cyberpunk | black | white
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── MONOKAI (default) ────────────────────────────────────────────────────── */
+[data-theme="monokai"] {
+  --bg:          #272822;
+  --bg2:         #1e1f1c;
+  --bg3:         #3e3d32;
+  --surface:     #2d2e27;
+  --surface2:    #35362f;
+  --border:      #49483e;
+  --text:        #f8f8f2;
+  --text-muted:  #75715e;
+  --accent:      #a6e22e;
+  --accent2:     #66d9e8;
+  --accent3:     #fd971f;
+  --danger:      #f92672;
+  --success:     #a6e22e;
+  --warning:     #e6db74;
+  --brand-glow:  0 0 18px rgba(166,226,46,0.25);
+  --radius:      6px;
+  --sidebar-w:   220px;
+  --font-mono:   'JetBrains Mono', monospace;
+  --font-display:'Syne', sans-serif;
+}
+
+/* ── CYBERPUNK ────────────────────────────────────────────────────────────── */
+[data-theme="cyberpunk"] {
+  --bg:          #0a0a0f;
+  --bg2:         #050508;
+  --bg3:         #12121a;
+  --surface:     #0f0f18;
+  --surface2:    #1a1a26;
+  --border:      #2a2a40;
+  --text:        #e0e0ff;
+  --text-muted:  #5a5a88;
+  --accent:      #00ffe5;
+  --accent2:     #ff00aa;
+  --accent3:     #ffe600;
+  --danger:      #ff2060;
+  --success:     #00ffe5;
+  --warning:     #ffe600;
+  --brand-glow:  0 0 24px rgba(0,255,229,0.4);
+  --radius:      2px;
+  --sidebar-w:   220px;
+  --font-mono:   'JetBrains Mono', monospace;
+  --font-display:'JetBrains Mono', monospace;
+}
+
+/* ── BLACK ────────────────────────────────────────────────────────────────── */
+[data-theme="black"] {
+  --bg:          #0c0c0c;
+  --bg2:         #000000;
+  --bg3:         #1a1a1a;
+  --surface:     #141414;
+  --surface2:    #1f1f1f;
+  --border:      #2e2e2e;
+  --text:        #ebebeb;
+  --text-muted:  #555555;
+  --accent:      #ffffff;
+  --accent2:     #888888;
+  --accent3:     #cccccc;
+  --danger:      #ff4444;
+  --success:     #44ff88;
+  --warning:     #ffcc00;
+  --brand-glow:  0 0 16px rgba(255,255,255,0.1);
+  --radius:      4px;
+  --sidebar-w:   220px;
+  --font-mono:   'JetBrains Mono', monospace;
+  --font-display:'Syne', sans-serif;
+}
+
+/* ── WHITE ────────────────────────────────────────────────────────────────── */
+[data-theme="white"] {
+  --bg:          #f5f5f5;
+  --bg2:         #ececec;
+  --bg3:         #e0e0e0;
+  --surface:     #ffffff;
+  --surface2:    #f9f9f9;
+  --border:      #d0d0d0;
+  --text:        #1a1a1a;
+  --text-muted:  #888888;
+  --accent:      #2563eb;
+  --accent2:     #7c3aed;
+  --accent3:     #ea580c;
+  --danger:      #dc2626;
+  --success:     #16a34a;
+  --warning:     #d97706;
+  --brand-glow:  0 2px 12px rgba(37,99,235,0.18);
+  --radius:      8px;
+  --sidebar-w:   220px;
+  --font-mono:   'JetBrains Mono', monospace;
+  --font-display:'Syne', sans-serif;
+}
