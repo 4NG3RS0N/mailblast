@@ -282,4 +282,4 @@ MIT License — free for personal and commercial use.
 
 ---
 
-<p align="center">Built with ❤ using Python · Eel · HTML/CSS/JS</p>
+<p align="center">Built with ❤ by Saad using Python · Eel · HTML/CSS/JS</p>
